@@ -1509,7 +1509,7 @@
 					<width>520</width>
 					<height>40</height>
 					<visible>Player.HasVideo</visible>
-					<visible>!String.Contains(Player.Process(amlogic.vs10.mode),bypass)</visible>
+					<visible>!String.Contains(Player.Process(amlogic.vs10.output.mode),bypass)</visible>
 					<control type="grouplist">
 						<width>220</width>
 						<height>40</height>

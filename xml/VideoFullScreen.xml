@@ -118,17 +118,17 @@
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">210</param><param name="imageId">211</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full) + !String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full) + !String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Vision.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">212</param><param name="imageId">213</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Vision_FEL.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">214</param><param name="imageId">215</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Vision_MEL.png</param>
 			</include>
 			<include content="VideoCodecFlag">
@@ -143,22 +143,22 @@
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">220</param><param name="imageId">221</param>
-				<param name="visible">!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.mode),sdr)</param>
+				<param name="visible">!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.output.mode),sdr)</param>
 				<param name="texture">codecs/SDRVS.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">222</param><param name="imageId">223</param>
-				<param name="visible">!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1) + String.Contains(Player.Process(amlogic.vs10.mode),HDR10)</param>
+				<param name="visible">!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1) + String.Contains(Player.Process(amlogic.vs10.output.mode),HDR10)</param>
 				<param name="texture">codecs/HDR10VS.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">224</param><param name="imageId">225</param>
-				<param name="visible">!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Visionvs.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">226</param><param name="imageId">227</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Visionconv.png</param>
 			</include>
 
@@ -274,22 +274,22 @@
 			<!-- Video Codec Flags-->
 			<include content="VideoCodecFlag">
 				<param name="groupId">400</param><param name="imageId">401</param>
-				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(VideoPlayer.HdrType)] + ![String.Contains(Player.Process(amlogic.vs10.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]] + [![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10) + [String.Contains(Player.Process(amlogic.vs10.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.mode),dolbyvision)]]] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + !String.IsEqual(Player.Process(video.bit.depth),10) + !String.IsEqual(Player.Process(video.bit.depth),12)]</param>
+				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(VideoPlayer.HdrType)] + ![String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]] + [![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10) + [String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]]] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + !String.IsEqual(Player.Process(video.bit.depth),10) + !String.IsEqual(Player.Process(video.bit.depth),12)]</param>
 				<param name="texture">codecs/SDR8.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">402</param><param name="imageId">403</param>
-				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(VideoPlayer.HdrType)] + ![String.Contains(Player.Process(amlogic.vs10.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]] + [![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10) + [String.Contains(Player.Process(amlogic.vs10.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.mode),dolbyvision)]]] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.IsEqual(Player.Process(video.bit.depth),10)]</param>
+				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(VideoPlayer.HdrType)] + ![String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]] + [![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10) + [String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]]] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.IsEqual(Player.Process(video.bit.depth),10)]</param>
 				<param name="texture">codecs/SDR10.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">404</param><param name="imageId">405</param>
-				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(VideoPlayer.HdrType)] + ![String.Contains(Player.Process(amlogic.vs10.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]] + [![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10) + [String.Contains(Player.Process(amlogic.vs10.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.mode),dolbyvision)]]] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.IsEqual(Player.Process(video.bit.depth),12)]</param>
+				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(VideoPlayer.HdrType)] + ![String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]] + [![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10) + [String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10) | String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]]] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.IsEqual(Player.Process(video.bit.depth),12)]</param>
 				<param name="texture">codecs/SDR12.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">406</param><param name="imageId">407</param>
-				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10)] + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1)]</param>
+				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,hdr10)] + String.Contains(Player.Process(amlogic.vs10.output.mode),Bypass)] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1)]</param>
 				<param name="texture">codecs/HDR10.png</param>
 			</include>
 			<include content="VideoCodecFlag">
@@ -299,17 +299,17 @@
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">410</param><param name="imageId">411</param>
-				<param name="visible">[[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,dolbyvision)] + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)] + [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + !String.IsEqual(Player.Process(video.dovi.el.type),full)]] + !String.IsEqual(Player.Process(video.dovi.el.type),minimum)</param>
+				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,dolbyvision)] | Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3)] + !String.IsEqual(Player.Process(video.dovi.el.type),full) + !String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Vision.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">412</param><param name="imageId">413</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),full) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Vision_FEL.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">414</param><param name="imageId">415</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.IsEqual(Player.Process(video.dovi.el.type),minimum) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Vision_MEL.png</param>
 			</include>
 			<include content="VideoCodecFlag">
@@ -324,22 +324,22 @@
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">420</param><param name="imageId">421</param>
-				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,dolbyvision)] + String.Contains(Player.Process(amlogic.vs10.mode),sdr)] + [!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.mode),sdr)]</param>
+				<param name="visible">[[String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,dolbyvision)] + String.Contains(Player.Process(amlogic.vs10.output.mode),sdr)] + [!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.output.mode),sdr)]</param>
 				<param name="texture">codecs/SDRVS.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">422</param><param name="imageId">423</param>
-				<param name="visible">[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.mode),hdr10)] + [!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1) + String.Contains(Player.Process(amlogic.vs10.mode),HDR10)]</param>
+				<param name="visible">[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0) + String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10)] + [!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),1) + String.Contains(Player.Process(amlogic.vs10.output.mode),HDR10)]</param>
 				<param name="texture">codecs/HDR10VS.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">424</param><param name="imageId">425</param>
-	            <param name="visible">[![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,dolbyvision)] + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)] + [!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)]</param>
+	            <param name="visible">[![String.IsEqual(VideoPlayer.VideoCodec,av1) + String.Contains(VideoPlayer.HdrType,dolbyvision)] + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)] + [!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)]</param>
 				<param name="texture">codecs/Dolby_Visionvs.png</param>
 			</include>
 			<include content="VideoCodecFlag">
 				<param name="groupId">426</param><param name="imageId">427</param>
-				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + String.Contains(Player.Process(amlogic.vs10.mode),Dolby Vision)</param>
+				<param name="visible">Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + String.Contains(Player.Process(amlogic.vs10.output.mode),Dolby Vision)</param>
 				<param name="texture">codecs/Dolby_Visionconv.png</param>
 			</include>
 

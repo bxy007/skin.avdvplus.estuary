@@ -41,7 +41,7 @@
 				<onclick>$PARAM[onclick]</onclick>
 				<selected>$PARAM[selected]</selected>
 				<visible>Player.Process(videohwdecoder)</visible>
-				<visible>!Integer.IsEqual(System.GetInt(coreelec.amlogic.dolbyvision.mode),2) + ![Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + String.Contains(Player.Process(amlogic.vs10.mode),Bypass)]</visible>
+				<visible>System.GetBool(coreelec.amlogic.dolbyvision.enabled) + ![Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + Integer.IsEqual(Player.Process(amlogic.vs10.output.mode.raw),5)]</visible>
 				<visible>!Integer.IsEqual(Player.Process(video.hdr.type.raw),2)</visible>
 				<visible>$PARAM[visible]</visible>
 			</control>

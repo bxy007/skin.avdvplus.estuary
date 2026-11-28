@@ -164,85 +164,30 @@
 						<param name="control_id" value="70013"/>
 						<param name="texture" value="osd/fullscreen/buttons/button-ring-star-small.png"/>
 						<param name="onclick" value="vs10.original"/>
-						<param name="selected" value=
-							"Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),5) |
-							 [[Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),0) |
-							   Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),1)] +
-							  String.Contains(Player.Process(video.hdr.type),Dolby)]"/>
-						<param name="visible" value="!Integer.IsEqual(Player.Process(amlogic.dv.type.raw),3) + Player.Process(videohwdecoder)"/>
+						<param name="selected" value="String.IsEqual(Player.Process(amlogic.vs10.action),original)"/>
+						<param name="visible" value="Player.Process(amlogic.vs10.original.available)"/>
 					</include>
 					<include content="OSDSmallButton">
 						<param name="control_id" value="70014"/>
 						<param name="texture" value="osd/fullscreen/buttons/button-ring-s-small.png"/>
 						<param name="onclick" value="vs10.sdr"/>
-						<param name="selected" value="Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),3)"/>
-						<param name="visible" value="!Integer.IsEqual(Player.Process(amlogic.dv.type.raw),3) + Player.Process(videohwdecoder)"/>
+						<param name="selected" value="String.IsEqual(Player.Process(amlogic.vs10.action),sdr)"/>
+						<param name="visible" value="Player.Process(amlogic.vs10.sdr.available)"/>
 					</include>
 					<include content="OSDSmallButton">
 						<param name="control_id" value="70015"/>
 						<param name="texture" value="osd/fullscreen/buttons/button-ring-h-small.png"/>
 						<param name="onclick" value="vs10.hdr10"/>
-						<param name="selected" value="Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),2)"/>
-						<param name="visible" value=
-							"[String.Contains(Player.Process(video.hdr.type),SDR) |
-							  String.Contains(Player.Process(video.hdr.type),HDR)] +
-							 !Integer.IsEqual(Player.Process(amlogic.dv.type.raw),3) + Player.Process(videohwdecoder)"/>
+						<param name="selected" value="String.IsEqual(Player.Process(amlogic.vs10.action),hdr10)"/>
+						<param name="visible" value="Player.Process(amlogic.vs10.hdr10.available)"/>
 					</include>
 					<include content="OSDSmallButton">
 						<param name="control_id" value="70016"/>
 						<param name="texture" value="osd/fullscreen/buttons/button-ring-dv-small.png"/>
 						<param name="onclick" value="vs10.dv"/>
-						<param name="selected" value=
-							"[Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),0) |
-							  Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),1)] +
-							 !String.Contains(Player.Process(video.hdr.type),Dolby)"/>
-						<param name="visible" value=
-							"[String.Contains(Player.Process(video.hdr.type),SDR) |
-							  String.Contains(Player.Process(video.hdr.type),HDR)] +
-							 !Integer.IsEqual(Player.Process(amlogic.dv.type.raw),3) + Player.Process(videohwdecoder)"/>
+						<param name="selected" value="String.IsEqual(Player.Process(amlogic.vs10.action),dv)"/>
+						<param name="visible" value="Player.Process(amlogic.vs10.dv.available)"/>
 					</include>
-
-					<!--include content="OSDSmallButton">
-						<param name="control_id" value="70013"/>
-						<param name="texture" value="osd/fullscreen/buttons/button-ring-star-small.png"/>
-						<param name="onclick" value="vs10.original"/>
-						<param name="selected" value=
-							"Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),5) |
-							 [[Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),0) |
-							   Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),1)] +
-							  String.Contains(Player.Process(video.hdr.type),Dolby)]"/>
-						<param name="visible" value="!String.IsEqual(Player.Process(video.source.hdr.type.raw),2)"/>
-						<param name="visible" value="true"/>
-					</include>
-					<include content="OSDSmallButton">
-						<param name="control_id" value="70014"/>
-						<param name="texture" value="osd/fullscreen/buttons/button-ring-s-small.png"/>
-						<param name="onclick" value="vs10.sdr"/>
-						<param name="selected" value="Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),3)"/>
-						<param name="visible" value="!String.IsEqual(Player.Process(video.source.hdr.type.raw),2)"/>
-						<param name="visible" value="true"/>
-					</include>
-					<include content="OSDSmallButton">
-						<param name="control_id" value="70015"/>
-						<param name="texture" value="osd/fullscreen/buttons/button-ring-h-small.png"/>
-						<param name="onclick" value="vs10.hdr10"/>
-						<param name="selected" value="Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),2)"/>
-						<param name="visible" value=
-							"[String.Contains(Player.Process(video.hdr.type),SDR) |
-							  String.Contains(Player.Process(video.hdr.type),HLG)]"/>
-					</include>
-					<include content="OSDSmallButton">
-						<param name="control_id" value="70016"/>
-						<param name="texture" value="osd/fullscreen/buttons/button-ring-dv-small.png"/>
-						<param name="onclick" value="vs10.dv"/>
-						<param name="selected" value=
-							"[Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),0) |
-							  Integer.IsEqual(Player.Process(amlogic.vs10.mode.raw),1)] +
-							 !String.Contains(Player.Process(video.hdr.type),Dolby)"/>
-						<param name="visible" value=
-							"String.Contains(Player.Process(video.hdr.type),SDR) |
-							 String.IsEqual(Player.Process(video.source.hdr.type.raw),1)"/>
-					</include-->
 
 					<control type="radiobutton" id="804">
 						<include content="OSDButton">
