@@ -1062,7 +1062,7 @@
 		<value>[COLOR dimgrey]■[/COLOR]</value>
 	</variable>
 	<variable name="DVOutStateLabelVar">
-		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),synth)">[COLOR lightgreen]$LOCALIZE[60746][/COLOR]</value>
+		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),synth)">[COLOR lightgreen]$LOCALIZE[60746]$INFO[Player.Process(video.dovi.output.profile), P][/COLOR]</value>
 		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),legacy)">[COLOR dimgrey]$LOCALIZE[60747][/COLOR]</value>
 		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),fallback)">[COLOR orange]$LOCALIZE[60748][/COLOR]</value>
 	</variable>
@@ -1096,10 +1096,15 @@
 		<value condition="Player.Process(amlogic.vs10.output.stddv)">DV Tunnel</value>
 	</variable>
 	<variable name="DVVS10Var">
+		<value condition="!String.IsEmpty(Player.Process(video.hdr.dynamic.output))">$INFO[Player.Process(video.hdr.dynamic.output)]</value>
 		<value condition="String.Contains(Player.Process(amlogic.vs10.output.mode),dolby vision)">Dolby Vision</value>
 		<value condition="String.Contains(Player.Process(amlogic.vs10.output.mode),hdr10)">HDR10</value>
 		<value condition="String.Contains(Player.Process(amlogic.vs10.output.mode),sdr)">SDR</value>
 		<value condition="String.Contains(Player.Process(amlogic.vs10.output.mode),bypass)">bypass</value>
+	</variable>
+	<variable name="HdrSelectionWireVar">
+		<value condition="String.IsEqual(Player.Process(amlogic.vs10.action),original)">$INFO[Player.Process(video.hdr.dynamic.selected),, · ]$LOCALIZE[69532] → $VAR[DVVS10Var]</value>
+		<value>$INFO[Player.Process(video.hdr.dynamic.selected),, · ]VS10 → $VAR[DVVS10Var]</value>
 	</variable>
 	<variable name="DualTrackVar">
 		<value condition="String.IsEqual(Player.Process(video.dovi.dual.track),ST-DL) + String.IsEqual(Player.Process(video.source.hdr.type),Dolby Vision)">ST-DL</value>

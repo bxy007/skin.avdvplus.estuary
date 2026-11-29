@@ -749,8 +749,8 @@ msgstr "动态 L1:"
 
 #: /xml/DialogPlayerProcessInfo.xml
 msgctxt "#60746"
-msgid "Dynamic L1 · Synthesized RPU P8.1"
-msgstr "动态 L1 · 合成 RPU P8.1"
+msgid "Dynamic L1 · Synthesized RPU"
+msgstr "动态 L1 · 合成 RPU"
 
 #: /xml/DialogPlayerProcessInfo.xml
 msgctxt "#60747"
@@ -786,3 +786,11 @@ msgstr "杜比视界输出"
 #~ msgctxt "#31138"
 #~ msgid "Player process info"
 #~ msgstr "播放器处理信息"
+
+msgctxt "#60750"
+msgid "HDR selection"
+msgstr "HDR 选用格式"
+
+msgctxt "#60751"
+msgid "HDR fallback"
+msgstr "HDR 回退"

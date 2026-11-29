@@ -137,6 +137,7 @@
 				<top>-260</top>
 				<visible>Control.HasFocus(5552)</visible>
 				<visible>String.IsEqual(Player.Process(video.dovi.has.config),1)</visible>
+				<visible>!Player.Process(video.dovi.output.active)</visible>
 				<control type="group">
 					<!-- DV Config -->
 					<width>500</width>
@@ -422,8 +423,6 @@
 				<left>60</left>
 				<top>-260</top>
 				<visible>Control.HasFocus(5552)</visible>
-				<visible>!String.IsEqual(Player.Process(video.dovi.has.config),1)</visible>
-				<visible>!String.IsEqual(Player.Process(video.dovi.has.header),1)</visible>
 				<visible>Player.Process(video.dovi.output.active)</visible>
 				<control type="group">
 					<width>500</width>
@@ -491,7 +490,7 @@
 						<height>40</height>
 						<aligny>bottom</aligny>
 						<align>right</align>
-						<label>8.1</label>
+						<label>$INFO[Player.Process(video.dovi.output.profile)]</label>
 						<font>font12</font>
 						<shadowcolor>black</shadowcolor>
 					</control>
@@ -600,6 +599,7 @@
 				<top>-260</top>
 				<visible>Control.HasFocus(5552)</visible>
 				<visible>String.IsEqual(Player.Process(video.dovi.has.header),1)</visible>
+				<visible>!Player.Process(video.dovi.output.active)</visible>
 				<control type="group">
 					<!-- DV Levels Metadata -->
 					<width>500</width>
@@ -1029,7 +1029,6 @@
 				<left>600</left>
 				<top>-260</top>
 				<visible>Control.HasFocus(5552)</visible>
-				<visible>!String.IsEqual(Player.Process(video.dovi.has.header),1)</visible>
 				<visible>Player.Process(video.dovi.output.active)</visible>
 				<control type="group">
 					<!-- DV Levels Metadata Header -->
@@ -1696,7 +1695,7 @@
 					<!-- Video source type -->
 					<width>640</width>
 					<height>40</height>
-					<visible>Player.HasVideo + !String.IsEqual(VideoPlayer.VideoCodec,av1)</visible>
+					<visible>Player.HasVideo + [!String.IsEqual(VideoPlayer.VideoCodec,av1) | !String.IsEmpty(Player.Process(video.hdr.dynamic.detected))]</visible>
 					<control type="label">
 						<width>220</width>
 						<height>40</height>
@@ -1705,6 +1704,18 @@
 						<label>[COLOR button_focus]$LOCALIZE[31647]:[/COLOR]</label>
 						<font>font12</font>
 						<shadowcolor>black</shadowcolor>
+					</control>
+					<control type="label">
+						<left>220</left>
+						<width>420</width>
+						<height>40</height>
+						<aligny>bottom</aligny>
+						<align>right</align>
+						<scroll>true</scroll>
+						<label>$INFO[Player.Process(video.hdr.dynamic.detected)]</label>
+						<font>font12</font>
+						<shadowcolor>black</shadowcolor>
+						<visible>!String.IsEmpty(Player.Process(video.hdr.dynamic.detected))</visible>
 					</control>
 					<control type="label">
 						<!-- SDR -->
@@ -1717,6 +1728,7 @@
 						<font>font12</font>
 						<shadowcolor>black</shadowcolor>
 						<visible>Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0)</visible>
+						<visible>String.IsEmpty(Player.Process(video.hdr.dynamic.detected))</visible>
 					</control>
 					<control type="label">
 						<!-- HDR -->
@@ -1730,6 +1742,7 @@
 						<shadowcolor>black</shadowcolor>
 						<visible>!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0)</visible>
 						<visible>String.IsEqual(Player.Process(video.source.additional.hdr.type.raw),0)</visible>
+						<visible>String.IsEmpty(Player.Process(video.hdr.dynamic.detected))</visible>
 					</control>
 					<control type="label">
 						<!-- HDR with additional -->
@@ -1743,13 +1756,14 @@
 						<shadowcolor>black</shadowcolor>
 						<visible>!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),0)</visible>
 						<visible>!String.IsEqual(Player.Process(video.source.additional.hdr.type.raw),0)</visible>
+						<visible>String.IsEmpty(Player.Process(video.hdr.dynamic.detected))</visible>
 					</control>
 				</control>
 				<control type="group">
 					<!-- Video source type -->
 					<width>640</width>
 					<height>40</height>
-					<visible>Player.HasVideo + String.IsEqual(VideoPlayer.VideoCodec,av1)</visible>
+					<visible>Player.HasVideo + String.IsEqual(VideoPlayer.VideoCodec,av1) + String.IsEmpty(Player.Process(video.hdr.dynamic.detected))</visible>
 					<control type="label">
 						<width>220</width>
 						<height>40</height>
@@ -2139,6 +2153,7 @@
 					<height>40</height>
 					<visible>Player.HasVideo</visible>
 					<visible>!String.Contains(Player.Process(amlogic.vs10.output.mode),bypass)</visible>
+					<visible>String.IsEmpty(Player.Process(video.hdr.dynamic.output))</visible>
 					<control type="grouplist">
 						<width>220</width>
 						<height>40</height>
@@ -2182,11 +2197,60 @@
 					</control>
 				</control>
 				<control type="group">
+					<width>520</width>
+					<height>40</height>
+					<visible>Player.HasVideo + !String.IsEmpty(Player.Process(video.hdr.dynamic.output))</visible>
+					<control type="label">
+						<width>200</width>
+						<height>40</height>
+						<aligny>bottom</aligny>
+						<align>left</align>
+						<label>[COLOR button_focus]$LOCALIZE[60750][/COLOR]</label>
+						<font>font12</font>
+						<shadowcolor>black</shadowcolor>
+					</control>
+					<control type="label">
+						<left>200</left>
+						<width>320</width>
+						<height>40</height>
+						<aligny>bottom</aligny>
+						<align>right</align>
+						<scroll>true</scroll>
+						<label>$VAR[HdrSelectionWireVar]</label>
+						<font>font12</font>
+						<shadowcolor>black</shadowcolor>
+					</control>
+				</control>
+				<control type="group">
+					<width>520</width>
+					<height>40</height>
+					<visible>Player.HasVideo + !String.IsEmpty(Player.Process(video.hdr.dynamic.fallback))</visible>
+					<control type="label">
+						<width>160</width>
+						<height>40</height>
+						<aligny>bottom</aligny>
+						<align>left</align>
+						<label>[COLOR button_focus]$LOCALIZE[60751][/COLOR]</label>
+						<font>font12</font>
+						<shadowcolor>black</shadowcolor>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<width>360</width>
+						<height>40</height>
+						<aligny>bottom</aligny>
+						<align>right</align>
+						<scroll>true</scroll>
+						<label>[COLOR orange]$INFO[Player.Process(video.hdr.dynamic.fallback)][/COLOR]</label>
+						<font>font12</font>
+						<shadowcolor>black</shadowcolor>
+					</control>
+				</control>
+				<control type="group">
 					<!-- VS10 Dolby Vision Output Status -->
 					<width>520</width>
 					<height>40</height>
 					<visible>Player.HasVideo</visible>
-					<visible>!String.IsEqual(Player.Process(video.dovi.has.header),1)</visible>
 					<visible>Player.Process(video.dovi.output.active)</visible>
 					<control type="label">
 						<width>200</width>

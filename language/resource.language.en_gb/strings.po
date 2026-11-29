@@ -1403,7 +1403,7 @@ msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
 msgctxt "#60746"
-msgid "Dynamic L1 · Synthesized RPU P8.1"
+msgid "Dynamic L1 · Synthesized RPU"
 msgstr ""
 
 #: /xml/DialogPlayerProcessInfo.xml
@@ -1419,4 +1419,12 @@ msgstr ""
 #: /xml/DialogPlayerProcessInfo.xml
 msgctxt "#60749"
 msgid "Dolby Vision Output"
+msgstr ""
+
+msgctxt "#60750"
+msgid "HDR selection"
+msgstr ""
+
+msgctxt "#60751"
+msgid "HDR fallback"
 msgstr ""
