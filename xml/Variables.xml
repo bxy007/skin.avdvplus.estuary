@@ -1061,6 +1061,16 @@
 		<value condition="String.IsEqual(Player.Process(video.dovi.rpu.present),1)">[COLOR lightgreen]■[/COLOR]</value>
 		<value>[COLOR dimgrey]■[/COLOR]</value>
 	</variable>
+	<variable name="DVOutStateLabelVar">
+		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),synth)">[COLOR lightgreen]$LOCALIZE[60746][/COLOR]</value>
+		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),legacy)">[COLOR dimgrey]$LOCALIZE[60747][/COLOR]</value>
+		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),fallback)">[COLOR orange]$LOCALIZE[60748][/COLOR]</value>
+	</variable>
+	<variable name="DVOutRPUPresentVar">
+		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),synth)">[COLOR lightgreen]■[/COLOR]</value>
+		<value condition="String.IsEqual(Player.Process(video.dovi.output.state),fallback)">[COLOR orange]■[/COLOR]</value>
+		<value>[COLOR dimgrey]■[/COLOR]</value>
+	</variable>
 	<variable name="BLPresentVar">
 		<value condition="String.IsEqual(Player.Process(video.dovi.bl.present),1)">[COLOR lightgreen]■[/COLOR]</value>
 		<value>[COLOR dimgrey]■[/COLOR]</value>

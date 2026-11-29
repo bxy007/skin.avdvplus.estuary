@@ -732,6 +732,41 @@ msgctxt "#31611"
 msgid "System"
 msgstr "系统"
 
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60743"
+msgid "Output (VS10)"
+msgstr "输出（VS10）"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60744"
+msgid "Mode:"
+msgstr "模式:"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60745"
+msgid "Dynamic L1:"
+msgstr "动态 L1:"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60746"
+msgid "Dynamic L1 · Synthesized RPU P8.1"
+msgstr "动态 L1 · 合成 RPU P8.1"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60747"
+msgid "Legacy VS10 (no public per-frame RPU)"
+msgstr "传统 VS10（无公开逐帧 RPU）"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60748"
+msgid "Single-frame fallback (no dynamic L1)"
+msgstr "本帧未使用动态 L1（回退）"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60749"
+msgid "Dolby Vision Output"
+msgstr "杜比视界输出"
+
 #~ msgctxt "#31615"
 #~ msgid "Extras"
 #~ msgstr "额外"

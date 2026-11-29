@@ -1385,3 +1385,38 @@ msgstr ""
 msgctxt "#60742"
 msgid "Limited:"
 msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60743"
+msgid "Output (VS10)"
+msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60744"
+msgid "Mode:"
+msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60745"
+msgid "Dynamic L1:"
+msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60746"
+msgid "Dynamic L1 · Synthesized RPU P8.1"
+msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60747"
+msgid "Legacy VS10 (no public per-frame RPU)"
+msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60748"
+msgid "Single-frame fallback (no dynamic L1)"
+msgstr ""
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#60749"
+msgid "Dolby Vision Output"
+msgstr ""
